@@ -1,12 +1,8 @@
-/*
- * app.js — Lógica de la interfaz del Panel de Posicionamiento SEO.
- * Solo navegador. Usa SeoCsv (csv.js) y SeoStats (stats.js).
- */
 (function () {
   'use strict';
 
   var registros = [];
-  var orden = { clave: 'clics', direccion: -1 }; // clics descendente por defecto
+  var orden = { clave: 'clics', direccion: -1 };
 
   var el = {
     archivo: document.getElementById('archivoCsv'),
@@ -90,7 +86,6 @@
       if (!texto) return true;
       return SeoCsv.normalizar(reg.consulta + ' ' + reg.pagina).indexOf(texto) !== -1;
     });
-    // direccion -1 = descendente (mayor primero), 1 = ascendente.
     lista.sort(function (a, b) {
       return (a[orden.clave] - b[orden.clave]) * orden.direccion;
     });
@@ -131,7 +126,6 @@
     });
   }
 
-  // -------------------------------------------------------------- eventos
   el.archivo.addEventListener('change', function () {
     var archivo = el.archivo.files[0];
     if (!archivo) return;

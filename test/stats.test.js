@@ -6,7 +6,7 @@ const SeoStats = require('../js/stats.js');
 test('rangoDe clasifica los bordes de cada rango', () => {
   assert.equal(SeoStats.rangoDe(1), '1-10');
   assert.equal(SeoStats.rangoDe(10), '1-10');
-  assert.equal(SeoStats.rangoDe(10.6), '11-30'); // se redondea como en GSC
+  assert.equal(SeoStats.rangoDe(10.6), '11-30');
   assert.equal(SeoStats.rangoDe(11), '11-30');
   assert.equal(SeoStats.rangoDe(30), '11-30');
   assert.equal(SeoStats.rangoDe(31), '31-50');
@@ -34,7 +34,6 @@ test('la posición promedio se pondera por impresiones (criterio GSC)', () => {
     { consulta: 'b', pagina: '', clics: 0, impresiones: 10, ctr: 0, posicion: 40 }
   ];
   const r = SeoStats.resumir(registros);
-  // (3*1000 + 40*10) / 1010 = 3.366..., no el promedio simple (21.5).
   assert.ok(Math.abs(r.posicionPromedio - 3400 / 1010) < 1e-9);
 });
 

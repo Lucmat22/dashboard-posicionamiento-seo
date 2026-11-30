@@ -1,13 +1,3 @@
-/*
- * stats.js — Resumen y rangos de posicionamiento SEO.
- * Compatible con navegador (window.SeoStats) y Node.js (module.exports).
- *
- * Rangos de posición (promedio de Google Search Console):
- *   1-10   → primera página
- *   11-30  → páginas 2-3
- *   31-50  → páginas 4-5
- *   +50    → más allá de la quinta página
- */
 (function (global) {
   'use strict';
 
@@ -26,12 +16,7 @@
     return '+50';
   }
 
-  /*
-   * Resumen en lenguaje claro.
-   * La posición promedio se pondera por impresiones, igual que hace
-   * Google Search Console: una consulta con 1.000 impresiones en
-   * posición 3 pesa más que una con 2 impresiones en posición 40.
-   */
+
   function resumir(registros) {
     var totalClics = 0;
     var totalImpresiones = 0;

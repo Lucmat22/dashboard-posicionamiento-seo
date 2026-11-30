@@ -1,22 +1,6 @@
-/*
- * csv.js — Parser CSV propio (sin dependencias) para exportaciones de
- * Google Search Console.
- *
- * Compatible con navegador (window.SeoCsv) y con Node.js (module.exports),
- * para poder probarlo con node:test.
- *
- * Maneja:
- *  - Campos entre comillas con comas dentro: "mouse inalámbrico, recargable"
- *  - Comillas escapadas dentro de un campo entrecomillado: "dijo ""hola"""
- *  - Saltos de línea CRLF y LF, y saltos dentro de campos entrecomillados
- *  - Encabezados en español o inglés (Consulta/Página/Clics/Impresiones/CTR/Posición)
- *  - CTR como "2.5%", "2,5%" (entrecomillado) o 0.025
- *  - Números con separador de miles y decimales con punto o coma
- */
 (function (global) {
   'use strict';
 
-  // ---------------------------------------------------------------- parser
   function parseCSV(texto) {
     var filas = [];
     var fila = [];
@@ -60,24 +44,20 @@
         finFila();
         i += 1;
       } else if (c === '\r') {
-        // CRLF: se ignora la \r; la \n siguiente cierra la fila.
         i += 1;
       } else {
         campo += c;
         i += 1;
       }
     }
-    // Último campo/fila si el texto no termina en salto de línea.
     if (campo !== '' || fila.length > 0) {
       finFila();
     }
-    // Quita filas completamente vacías.
     return filas.filter(function (f) {
       return f.length > 1 || (f.length === 1 && f[0].trim() !== '');
     });
   }
 
-  // ------------------------------------------------------------- utilidades
   function normalizar(texto) {
     return String(texto || '')
       .trim()
@@ -86,7 +66,6 @@
       .replace(/[\u0300-\u036f]/g, '');
   }
 
-  // Convierte "1.234,56" / "1,234.56" / "1234" a número.
   function parseNumero(valor) {
     if (valor === null || valor === undefined) return 0;
     var s = String(valor).trim();
@@ -94,7 +73,6 @@
     var tieneComa = s.indexOf(',') !== -1;
     var tienePunto = s.indexOf('.') !== -1;
     if (tieneComa && tienePunto) {
-      // El último separador es el decimal.
       if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
         s = s.replace(/\./g, '').replace(',', '.');
       } else {
@@ -107,7 +85,6 @@
     return isNaN(num) ? 0 : num;
   }
 
-  // CTR llega como "2.5%", "2,5%" o como fracción 0.025. Devuelve porcentaje.
   function parseCTR(valor) {
     if (valor === null || valor === undefined) return 0;
     var s = String(valor).trim();
@@ -119,7 +96,6 @@
     return num <= 1 ? num * 100 : num;
   }
 
-  // ------------------------------------------------------- filas -> objetos
   var ALIAS = {
     consulta: ['consulta', 'consultas', 'query', 'queries', 'termino', 'palabra clave'],
     pagina: ['pagina', 'paginas', 'page', 'pages', 'url', 'pagina de destino'],
@@ -137,12 +113,7 @@
     return -1;
   }
 
-  /*
-   * Convierte el texto CSV completo en registros normalizados:
-   * { consulta, pagina, clics, impresiones, ctr, posicion }
-   * La columna de consulta y la de página son opcionales entre sí:
-   * basta con que exista una de las dos (GSC exporta ambas vistas).
-   */
+
   function csvARegistros(texto) {
     var filas = parseCSV(texto);
     if (filas.length < 2) return [];

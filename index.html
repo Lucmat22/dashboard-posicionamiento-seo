@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Posicionamiento SEO — Lucmatek</title>
+  <meta name="description" content="Panel gratuito que muestra el posicionamiento SEO de una tienda a partir de un CSV de Google Search Console. Sin servidores, sin cuentas, sin costo.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Panel de Posicionamiento SEO</h1>
+      <p class="subtitulo">
+        Sube el CSV que exportas de Google Search Console y mira, en lenguaje claro,
+        en qué posición aparece tu tienda en Google. Todo se procesa en tu navegador:
+        ningún dato sale de tu computadora.
+      </p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta carga" aria-label="Cargar datos">
+      <div class="carga-acciones">
+        <label class="boton boton-principal" for="archivoCsv">Subir CSV de Search Console</label>
+        <input type="file" id="archivoCsv" accept=".csv,text/csv" hidden>
+        <button type="button" class="boton boton-secundario" id="botonDemo">Usar datos de demostración</button>
+      </div>
+      <p class="ayuda" id="mensajeCarga">
+        Formato esperado: columnas <strong>Consulta</strong>, <strong>Página</strong>,
+        <strong>Clics</strong>, <strong>Impresiones</strong>, <strong>CTR</strong> y <strong>Posición</strong>
+        (también acepta los nombres en inglés de la exportación).
+      </p>
+    </section>
+
+    <section id="panel" class="oculto">
+      <div class="resumen-grid" id="resumen"></div>
+
+      <section class="tarjeta" aria-label="Distribución por rangos">
+        <h2>¿Dónde estamos parados?</h2>
+        <p class="ayuda">Cantidad de consultas o páginas según la posición que ocupan en Google.</p>
+        <div class="grafico" id="grafico"></div>
+      </section>
+
+      <section class="tarjeta" aria-label="Buscador de productos">
+        <h2>Buscar un producto</h2>
+        <input type="search" id="buscador" class="buscador"
+               placeholder="Escribe el nombre o el SKU… por ejemplo: mouse" autocomplete="off">
+        <p class="ayuda" id="conteoResultados"></p>
+        <div class="tabla-envoltura">
+          <table class="tabla" id="tabla">
+            <thead>
+              <tr>
+                <th>Consulta / Página</th>
+                <th><button type="button" class="orden" data-clave="clics">Clics <span class="flecha"></span></button></th>
+                <th><button type="button" class="orden" data-clave="impresiones">Impresiones <span class="flecha"></span></button></th>
+                <th>CTR</th>
+                <th><button type="button" class="orden" data-clave="posicion">Posición <span class="flecha"></span></button></th>
+                <th>Rango</th>
+              </tr>
+            </thead>
+            <tbody id="tablaCuerpo"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto de portafolio de <strong>Lucas Matías Guanin Chusin</strong> · Lucmatek ·
+         Versión pública y genérica del panel real usado con datos de Search Console.</p>
+    </div>
+  </footer>
+
+  <script src="js/csv.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

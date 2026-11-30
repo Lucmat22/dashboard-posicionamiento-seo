@@ -1,0 +1,1 @@
+{"description":"Panel web estático y gratuito de posicionamiento SEO a partir de un CSV de Google Search Console.","license":"MIT","name":"dashboard-posicionamiento-seo","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node --test test/csv.test.js test/stats.test.js"},"version":"1.0.0"}

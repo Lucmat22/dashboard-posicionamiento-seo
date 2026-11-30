@@ -1,0 +1,15 @@
+# Dependencias (el proyecto no usa ninguna, por si acaso)
+node_modules/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# CSV reales de Search Console: nunca subir datos reales de una tienda
+data/*.csv
+!data/demo.csv
